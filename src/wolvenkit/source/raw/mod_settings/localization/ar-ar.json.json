@@ -47,7 +47,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "إعادة تعيين",
+              "femaleVariant": "إعادة ضبط",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset"

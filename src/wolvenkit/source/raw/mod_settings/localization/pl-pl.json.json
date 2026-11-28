@@ -40,21 +40,21 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Przywrócić domyślne ustawienia moda {mod}? Nie wpłynie to na inne mody.",
+              "femaleVariant": "Czy chcesz przywrócić domyślne ustawienia moda {mod}? Nie wpłynie to na inne mody.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Resetuj",
+              "femaleVariant": "Reset",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Odrzucić niezapisane zmiany w ustawieniach modów?",
+              "femaleVariant": "Czy chcesz odrzucić niezapisane zmiany w ustawieniach modów?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

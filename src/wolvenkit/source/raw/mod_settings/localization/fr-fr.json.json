@@ -40,7 +40,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Rétablir les paramètres par défaut de {mod} ? Les autres mods ne sont pas concernés.",
+              "femaleVariant": "Restaurer les paramètres par défaut de {mod} ? Les autres mods ne sont pas concernés.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"

@@ -40,21 +40,21 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "要將 {mod} 還原為預設設定嗎？其他模組不受影響。",
+              "femaleVariant": "是否將 {mod} 的設定恢復預設值？其他模組不受影響。",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "重設",
+              "femaleVariant": "重置",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "要放棄模組設定中尚未儲存的變更嗎？",
+              "femaleVariant": "是否放棄模組設定中未儲存的變更？",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

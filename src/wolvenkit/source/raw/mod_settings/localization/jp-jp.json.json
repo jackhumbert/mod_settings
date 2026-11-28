@@ -33,14 +33,14 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "一致する設定{total}件中{shown}件を表示中:さらに入力して絞り込んでください",
+              "femaleVariant": "一致する設定{total}件中{shown}件を表示中: さらに入力して絞り込んでください",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-MoreResults"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "{mod}の設定をデフォルトに戻しますか?他のMODには影響しません。",
+              "femaleVariant": "{mod}の設定をデフォルトに戻しますか？ 他のMODには影響しません",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "MOD設定の未保存の変更を破棄しますか?",
+              "femaleVariant": "保存されていないMOD設定の変更を破棄しますか？",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

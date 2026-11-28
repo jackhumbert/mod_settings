@@ -19,7 +19,7 @@
           "entries": [
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Configurações de mods",
+              "femaleVariant": "Configurações de modificações",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-Labels-ModSettings"
@@ -40,7 +40,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Restaurar as configurações padrão de {mod}? Os outros mods não serão afetados.",
+              "femaleVariant": "Restaurar configurações padrão de {mod}? As outras modificações não serão afetadas.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Descartar as alterações não salvas nas configurações de mods?",
+              "femaleVariant": "Descartar as alterações não salvas nas configurações de modificações?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

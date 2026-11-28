@@ -40,7 +40,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Standardeinstellungen für {mod} wiederherstellen? Andere Mods sind nicht betroffen.",
+              "femaleVariant": "Möchtest du die Standardeinstellungen für {mod} wiederherstellen? Andere Mods sind nicht betroffen.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"

@@ -40,7 +40,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "{mod} modu için varsayılan ayarlar geri yüklensin mi? Diğer modlar etkilenmez.",
+              "femaleVariant": "{mod} modunu varsayılan ayarlara döndürmek mi istiyorsun? Diğer modlar etkilenmez.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Mod ayarlarındaki kaydedilmemiş değişiklikler silinsin mi?",
+              "femaleVariant": "Mod ayarlarındaki kaydedilmemiş değişiklikleri silmek istediğine emin misin?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

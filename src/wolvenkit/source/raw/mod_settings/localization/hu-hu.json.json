@@ -40,7 +40,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Visszaállítod a(z) {mod} mod alapértelmezett beállításait? A többi mod nem változik.",
+              "femaleVariant": "Szeretnéd visszaállítani a(z) {mod} mod alapértelmezett beállításait? A többi modot ez nem érinti.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Elveted a modbeállítások mentetlen módosításait?",
+              "femaleVariant": "Biztosan elveted a modbeállítások nem mentett változtatásait?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

@@ -40,7 +40,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Відновити стандартні налаштування для {mod}? Інші моди не зміняться.",
+              "femaleVariant": "Ви дійсно бажаєте відновити типові налаштування для {mod}? Інші моди не зміняться.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Скасувати незбережені зміни в налаштуваннях модів?",
+              "femaleVariant": "Ви дійсно бажаєте скасувати незбережені зміни в налаштуваннях модів?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

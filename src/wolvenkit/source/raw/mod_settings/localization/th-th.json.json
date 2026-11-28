@@ -40,7 +40,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "คืนค่าเริ่มต้นของ {mod} หรือไม่? ม็อดอื่นจะไม่ได้รับผลกระทบ",
+              "femaleVariant": "คุณต้องการคืนค่าการตั้งค่าของ {mod} เป็นค่าเริ่มต้นหรือไม่ ม็อดอื่นจะไม่ได้รับผลกระทบ",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "ยกเลิกการเปลี่ยนแปลงการตั้งค่าม็อดที่ยังไม่ได้บันทึกหรือไม่?",
+              "femaleVariant": "คุณต้องการยกเลิกการเปลี่ยนแปลงการตั้งค่าม็อดที่ยังไม่ได้เซฟหรือไม่",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

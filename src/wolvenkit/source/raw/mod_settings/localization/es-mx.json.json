@@ -19,28 +19,28 @@
           "entries": [
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Configuración de mods",
+              "femaleVariant": "Ajustes de mods",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-Labels-ModSettings"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Ninguna opción coincide con la búsqueda",
+              "femaleVariant": "Ningún ajuste coincide con la búsqueda",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-NoResults"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Mostrando {shown} de {total} opciones coincidentes: escribe más para afinar la búsqueda",
+              "femaleVariant": "Mostrando {shown} de {total} ajustes coincidentes: escribe más para afinar la búsqueda",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-MoreResults"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "¿Restablecer la configuración predeterminada de {mod}? Los demás mods no se verán afectados.",
+              "femaleVariant": "¿Restablecer los ajustes por defecto de {mod}? Los demás mods no se verán afectados.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "¿Descartar los cambios sin guardar en la configuración de tus mods?",
+              "femaleVariant": "¿Descartar los cambios sin guardar en los ajustes de tus mods?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

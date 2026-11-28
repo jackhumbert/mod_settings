@@ -33,7 +33,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "일치하는 설정 {total}개 중 {shown}개 표시 중: 검색어를 더 입력해 범위를 좁히세요",
+              "femaleVariant": "일치하는 설정 {total}개 중 {shown}개 표시 중: 검색어를 더 입력해 범위를 좁히십시오",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-MoreResults"
@@ -54,7 +54,7 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "저장하지 않은 모드 설정 변경 사항을 취소하시겠습니까?",
+              "femaleVariant": "저장되지 않은 모드 설정 변경 사항을 취소하시겠습니까?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"

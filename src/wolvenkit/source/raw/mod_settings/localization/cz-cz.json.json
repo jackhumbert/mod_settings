@@ -33,28 +33,28 @@
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Zobrazeno {shown} z {total} odpovídajících nastavení: zpřesněte hledání",
+              "femaleVariant": "Zobrazeno {shown} z {total} odpovídajících nastavení: zpřesni hledání",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-MoreResults"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Obnovit výchozí nastavení pro {mod}? Ostatní mody nebudou ovlivněny.",
+              "femaleVariant": "Chceš obnovit výchozí nastavení pro {mod}? Ostatní mody nebudou ovlivněny.",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Obnovit",
+              "femaleVariant": "Reset",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset"
             },
             {
               "$type": "localizationPersistenceOnScreenEntry",
-              "femaleVariant": "Zahodit neuložené změny nastavení modů?",
+              "femaleVariant": "Chceš zahodit neuložené změny v nastavení modů?",
               "maleVariant": "",
               "primaryKey": "0",
               "secondaryKey": "UI-ModSettings-Reset-Confirm"
