@@ -1,0 +1,68 @@
+{
+  "Header": {
+    "WolvenKitVersion": "9.0.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "DataType": "CR2W",
+    "ArchiveFileName": ""
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Nastavení modů",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-Labels-ModSettings"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Hledání neodpovídá žádné nastavení",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-NoResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Zobrazeno {shown} z {total} odpovídajících nastavení: zpřesněte hledání",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-MoreResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Obnovit výchozí nastavení pro {mod}? Ostatní mody nebudou ovlivněny.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Obnovit",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Zahodit neuložené změny nastavení modů?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset-Confirm"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

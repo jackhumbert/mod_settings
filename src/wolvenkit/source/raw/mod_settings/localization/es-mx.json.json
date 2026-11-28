@@ -1,0 +1,68 @@
+{
+  "Header": {
+    "WolvenKitVersion": "9.0.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "DataType": "CR2W",
+    "ArchiveFileName": ""
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Configuración de mods",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-Labels-ModSettings"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Ninguna opción coincide con la búsqueda",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-NoResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Mostrando {shown} de {total} opciones coincidentes: escribe más para afinar la búsqueda",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-MoreResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "¿Restablecer la configuración predeterminada de {mod}? Los demás mods no se verán afectados.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Restablecer",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "¿Descartar los cambios sin guardar en la configuración de tus mods?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset-Confirm"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "Header": {
+    "WolvenKitVersion": "9.0.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "DataType": "CR2W",
+    "ArchiveFileName": ""
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Ustawienia modów",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-Labels-ModSettings"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Żadne ustawienie nie pasuje do wyszukiwania",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-NoResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Wyświetlono {shown} z {total} pasujących ustawień: wpisz więcej, by zawęzić wyszukiwanie",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-MoreResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Przywrócić domyślne ustawienia moda {mod}? Nie wpłynie to na inne mody.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Resetuj",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Odrzucić niezapisane zmiany w ustawieniach modów?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset-Confirm"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

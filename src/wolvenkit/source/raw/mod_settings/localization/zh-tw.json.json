@@ -1,0 +1,68 @@
+{
+  "Header": {
+    "WolvenKitVersion": "9.0.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "DataType": "CR2W",
+    "ArchiveFileName": ""
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "模組設定",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-Labels-ModSettings"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "沒有符合搜尋條件的設定",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-NoResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "顯示 {total} 項符合設定中的 {shown} 項：輸入更多文字以縮小搜尋範圍",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-MoreResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "要將 {mod} 還原為預設設定嗎？其他模組不受影響。",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "重設",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "要放棄模組設定中尚未儲存的變更嗎？",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset-Confirm"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

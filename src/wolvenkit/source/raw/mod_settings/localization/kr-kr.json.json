@@ -1,0 +1,68 @@
+{
+  "Header": {
+    "WolvenKitVersion": "9.0.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2310,
+    "DataType": "CR2W",
+    "ArchiveFileName": ""
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "모드 설정",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-Labels-ModSettings"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "검색과 일치하는 설정이 없습니다",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-NoResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "일치하는 설정 {total}개 중 {shown}개 표시 중: 검색어를 더 입력해 범위를 좁히세요",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-MoreResults"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "{mod}의 설정을 기본값으로 복원하시겠습니까? 다른 모드에는 영향을 주지 않습니다.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-RestoreDefaults-Confirm"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "초기화",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "저장하지 않은 모드 설정 변경 사항을 취소하시겠습니까?",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "UI-ModSettings-Reset-Confirm"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

@@ -1,3 +1,17 @@
 localization:
   onscreens:
-    en-us: base\localization\en-us\onscreens\mod_settings.json
+    en-us: mod_settings\localization\en-us.json
+    ar-ar: mod_settings\localization\ar-ar.json
+    cz-cz: mod_settings\localization\cz-cz.json
+    de-de: mod_settings\localization\de-de.json
+    es-mx: mod_settings\localization\es-mx.json
+    fr-fr: mod_settings\localization\fr-fr.json
+    hu-hu: mod_settings\localization\hu-hu.json
+    jp-jp: mod_settings\localization\jp-jp.json
+    kr-kr: mod_settings\localization\kr-kr.json
+    pl-pl: mod_settings\localization\pl-pl.json
+    pt-br: mod_settings\localization\pt-br.json
+    th-th: mod_settings\localization\th-th.json
+    tr-tr: mod_settings\localization\tr-tr.json
+    ua-ua: mod_settings\localization\ua-ua.json
+    zh-tw: mod_settings\localization\zh-tw.json

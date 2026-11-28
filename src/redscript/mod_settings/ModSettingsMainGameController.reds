@@ -485,7 +485,8 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
     if StrLen(title) == 0 {
       title = "Restore Defaults";
     };
-    this.m_confirmationToken = GenericMessageNotification.Show(this, title, "Restore the default settings for " + modLabel + "? Other mods are not affected.", GenericMessageNotificationType.YesNo);
+    let message: String = StrReplace(GetLocalizedTextByKey(n"UI-ModSettings-RestoreDefaults-Confirm"), "{mod}", modLabel);
+    this.m_confirmationToken = GenericMessageNotification.Show(this, title, message, GenericMessageNotificationType.YesNo);
     this.m_confirmationToken.RegisterListener(this, n"OnRestoreDefaultsConfirmed");
     // this.m_settings.RequestRestoreDefaultDialog(this.m_isPreGame, false, groupPath);
   }
@@ -632,7 +633,7 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
       return;
     };
     // Log("OnResetButton");
-    this.m_confirmationToken = GenericMessageNotification.Show(this, "Reset", "Discard the unsaved changes to your mod settings?", GenericMessageNotificationType.YesNo);
+    this.m_confirmationToken = GenericMessageNotification.Show(this, GetLocalizedTextByKey(n"UI-ModSettings-Reset"), GetLocalizedTextByKey(n"UI-ModSettings-Reset-Confirm"), GenericMessageNotificationType.YesNo);
     this.m_confirmationToken.RegisterListener(this, n"OnResetConfirmed");
   }
   

@@ -21,6 +21,9 @@ jobs:
       with:
         arch: amd64
 
+    - name: Every language has every English key
+      run: python tools/check_localization.py
+
     - name: Configure CMake
       run: cmake -B ${{ github.workspace }}/build -DCMAKE_BUILD_TYPE=${{ matrix.config }} -DCMAKE_CI_BUILD=ON -DGITHUB_ENV="$env:GITHUB_ENV" -G Ninja
 
