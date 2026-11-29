@@ -103,14 +103,15 @@ template <typename T> struct RuntimeVariable : public IRuntimeVariable {
 
   virtual inline void __fastcall SetRequestedValue(void *value) override {
     requestedValue = *(T *)value;
+    CountChange();
 
     auto ms = ModSettings::GetInstance();
-    ms->changesRequested |= requestedValue != acceptedValue;
     ms->NotifyListenersRequested(this->groupPath, this->name);
   }
 
   virtual inline void __fastcall AcceptChange() override { 
     acceptedValue = requestedValue;
+    CountChange();
 
     auto ms = ModSettings::GetInstance();
     ms->NotifyListenersAccepted(this->groupPath, this->name);
@@ -118,6 +119,7 @@ template <typename T> struct RuntimeVariable : public IRuntimeVariable {
 
   virtual inline void __fastcall RejectChange() override { 
     requestedValue = acceptedValue;
+    CountChange();
   }
 
   virtual inline void __fastcall MarkAsSaved() override { 
@@ -128,7 +130,12 @@ template <typename T> struct RuntimeVariable : public IRuntimeVariable {
     savedValue = *(T *)value;
     requestedValue = *(T *)value;
     acceptedValue = *(T *)value;
+    CountChange();
   }
+
+  // every change to the requested or accepted value ends here, so Mod Settings' count of pending changes (and
+  // changesRequested) follows this variable both ways: a value moved and back is no longer pending
+  inline void CountChange() { ModSettings::CountChange(requestedValue != acceptedValue, this->countedIn); }
 
   // custom virtuals
 

@@ -21,6 +21,8 @@ public:
 
   RED4ext::CName modName;
   RED4ext::CName className;
+  // the count generation this variable's change is counted in, 0 when it is not counted (ModSettings::CountChange)
+  uint32_t countedIn = 0;
 };
 
 }

@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <atomic>
 #include "INIReader.h"
 #include "ModConfigVar.hpp"
 #include "Red/TypeInfo/Macros/Definition.hpp"
@@ -46,8 +47,29 @@ ModSettings::ModSettings() {}
 
 Handle<ModSettings> ModSettings::GetInstance() { return Handle<ModSettings>(&modSettings); }
 
+// the variables with a pending change (CountChange). The registry is rebuilt when scripts reload and its old
+// variables are left behind, not deleted: a new generation stops them counting.
+static std::atomic<int32_t> pendingChanges = 0;
+static std::atomic<uint32_t> countGeneration = 1;
+
+void ModSettings::CountChange(bool changed, uint32_t &countedIn) {
+  auto generation = countGeneration.load();
+  auto counted = countedIn == generation;
+  if (changed && !counted) {
+    countedIn = generation;
+    pendingChanges++;
+  } else if (!changed && counted) {
+    countedIn = 0;
+    pendingChanges--;
+  }
+  modSettings.changesRequested = pendingChanges > 0;
+}
+
 void ModSettings::ClearVariables() {
   modSettings.mods.clear();
+  countGeneration++;
+  pendingChanges = 0;
+  modSettings.changesRequested = false;
 }
 
 std::shared_mutex queuedVariables_lock;
@@ -573,7 +595,6 @@ void ModSettings::AcceptChanges() {
   // Back accepts on every close, changes or not. With nothing changed there is nothing to save (rewriting would also
   // replace user.ini.bak with a copy of user.ini), no key binding to apply, and no listener to call: mods react to
   // OnModSettingsChange (one re-applied its cyberware capacity and unequipped cyberware on merely opening the page).
-  modSettings.changesRequested = false;
   if (!HasChanges())
     return;
   ModSettings::WriteToFile();
@@ -594,8 +615,6 @@ void ModSettings::RestoreDefaults(CName modName) {
         }
       }
     }
-    // other mods' unsaved changes still count
-    modSettings.changesRequested = HasChanges();
     modSettings.NotifyListeners();
   }
 }
@@ -610,7 +629,6 @@ void ModSettings::RejectChanges() {
       }
     }
   }
-  modSettings.changesRequested = false;
   modSettings.NotifyListeners();
 }
 

@@ -65,7 +65,12 @@ public:
   void NotifyListenersRequested(CName, CName);
   void NotifyListenersAccepted(CName, CName);
 
+  // whether any setting has a requested value it has not accepted: CountChange keeps it
   bool changesRequested = false;
+
+  // a variable's requested value now differs from its accepted one (changed) or not: counts it in or out of the
+  // pending changes and sets changesRequested. Takes no lock, so it can run inside a save's or a listener's.
+  static void CountChange(bool changed, uint32_t &countedIn);
 
   static_assert(Detail::IsAllocator<Memory::RTTIAllocator>,
                 "Memory::RTTIAllocator"

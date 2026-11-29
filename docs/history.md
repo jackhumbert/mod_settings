@@ -4,6 +4,29 @@ Decisions and findings, newest first. One entry per finding: what was decided, w
 that showed it, what was tried and dropped, and the commits. Code comments point here instead of
 carrying dates and measurements.
 
+## 2026-11-29 The "changes pending" flag follows the values both ways
+
+`changesRequested` (which turns the page's Apply and Reset on) only ever turned on: `SetRequestedValue` did
+`changesRequested |= requested != accepted`. A slider moved away and back, or Back while typing in a text row, left
+Apply and Reset on with nothing to apply.
+
+- Decision: Mod Settings counts the variables whose requested value differs from their accepted one
+  (`ModSettings::CountChange`), and `changesRequested` is that count above zero. Each variable remembers whether it
+  is counted; `RuntimeVariable::CountChange` runs at the end of `SetRequestedValue`, `AcceptChange`, `RejectChange`
+  and `LoadValue`, the only places either value changes (the game's own calls into the variables go through them
+  too). `AcceptChanges`, `RejectChanges` and `RestoreDefaults` no longer set the flag themselves.
+- Dropped: recomputing with `HasChanges()` when a value goes back. It takes every mod's `classes_lock` shared, and
+  `SetRequestedValue` can run while that lock is held exclusively on the same thread: saving (`writeClass`) holds it
+  while it calls the class's listeners, and a listener that sets a value would wait on its own thread's lock for
+  good (SRW locks are not recursive). The count takes no lock.
+- The registry is cleared and rebuilt when scripts reload, and its old variables are left, not deleted:
+  `ClearVariables` starts a new count generation, so one left with a change cannot keep the flag on.
+- When user.ini cannot be opened for writing, nothing is accepted, so the flag now stays on (before, it was cleared
+  with the changes still unaccepted).
+- Checked in game (`smoke.py`): testNumber requested away and back reads "none"; a text requested away and back
+  (what Back while typing does) reads "none"; Defaults on another mod still keeps this mod's change pending, and
+  Reset clears it.
+
 ## 2026-11-29 Uint32 settings get the Int32 slider's class
 
 Found while adding String settings: `ToConfigVar` (`Variable.cpp`) gave every type it did not list
@@ -45,9 +68,8 @@ new member is 8 bytes, as its `CName` was, so its size and the struct's layout d
   indented next line as a continuation. A text is written quoted with `\\ \" \n \r \t \;` escaped (`StringText.hpp`,
   unit tests in `tests/string_text_tests.cpp`); an unquoted value written by hand reads as it is. 1000 characters
   escaped stay under the reader's 4096-byte line.
-- The page's "changes pending" flag only ever turns on (`changesRequested |=` in `SetRequestedValue`), so Back while
-  typing leaves it set, as a slider moved and back does; saving with nothing changed notifies nobody. Clearing it
-  would mean scanning every variable under the mods' locks on each change: left as it is.
+- Back while typing put the text back but left the page's "changes pending" flag on, which only ever turned on;
+  fixed in its own entry.
 - Checked in game (`cp2077_tools/mods/mod_settings/smoke.py`, 18 steps): default and cap, a text with ` ;`, quotes,
   a backslash and edge spaces reaching a `RegisterListenerToClass` listener and user.ini escaped, a 50-character
   text cut to 40; in the pause menu the row shows the text, typing marks it modified, Back while typing puts it back
