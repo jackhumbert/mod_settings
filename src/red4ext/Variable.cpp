@@ -20,10 +20,16 @@ const CName ToConfigVar(CName typeName) noexcept {
       return "ModConfigVarFloat";
     case CName("EInputKey"):
       return "ModConfigVarKeyBinding";
+    // the Int32 slider's class: RuntimeVariableRange<uint32_t> has RuntimeVariableRange<int32_t>'s layout, and its
+    // values are kept within Int32 (RuntimeVariableRange)
+    case CName("Uint32"):
+      return "ModConfigVarInt32";
     case CName("String"):
       return "ModConfigVarString";
-    // case CName("CName"):
-    //   return "ModConfigVarName";
+    // no row shows a CName yet, but its variable is a RuntimeVariableName
+    case CName("CName"):
+      return "ModConfigVarName";
+    // the only other types that get a variable are enums (SetRuntimeVariable, CreateRuntimeVariable)
     default: 
       return "ModConfigVarEnum";
   }

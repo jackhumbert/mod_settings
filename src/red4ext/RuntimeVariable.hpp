@@ -7,7 +7,10 @@
 #include <RED4ext/Scripting/Natives/userRuntimeSettingsVar.hpp>
 #include "EnumText.hpp"
 #include "StringText.hpp"
+#include <algorithm>
+#include <limits>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 namespace ModSettings {
@@ -155,6 +158,7 @@ template <typename T> struct RuntimeVariableRange : RuntimeVariable<T> {
     prop->ReadProperty("ModSettings.step", &this->stepValue, (T)1);
     prop->ReadProperty("ModSettings.min", &this->minValue, (T)0);
     prop->ReadProperty("ModSettings.max", &this->maxValue, (T)10);
+    KeepInInt32();
   }
   
   inline RuntimeVariableRange(CName modName, CName className, CName propertyName, CName displayName, CName description, uint32_t order,
@@ -164,6 +168,18 @@ template <typename T> struct RuntimeVariableRange : RuntimeVariable<T> {
     this->stepValue = stepValue;
     this->minValue = minValue;
     this->maxValue = maxValue;
+    KeepInInt32();
+  }
+
+  // A Uint32 is shown and set through the Int32 slider (ModConfigVarInt32, see ToConfigVar), which reads the same
+  // four bytes as an int32: every value is kept at or under INT32_MAX, so none reads back negative.
+  void KeepInInt32() {
+    if constexpr (std::is_same_v<T, uint32_t>) {
+      constexpr uint32_t limit = static_cast<uint32_t>(std::numeric_limits<int32_t>::max());
+      for (auto value : {&this->defaultValue, &this->acceptedValue, &this->requestedValue, &this->savedValue,
+                         &this->minValue, &this->maxValue, &this->stepValue})
+        *value = std::min(*value, limit);
+    }
   }
 
   T minValue;

@@ -4,6 +4,22 @@ Decisions and findings, newest first. One entry per finding: what was decided, w
 that showed it, what was tried and dropped, and the commits. Code comments point here instead of
 carrying dates and measurements.
 
+## 2026-11-29 Uint32 settings get the Int32 slider's class
+
+Found while adding String settings: `ToConfigVar` (`Variable.cpp`) gave every type it did not list
+`ModConfigVarEnum`, and it did not list `Uint32` or `CName`. A `Uint32` setting, from script or C++, has a
+`RuntimeVariableRange<uint32_t>` of type `Int`, so the page spawned a slider row whose controller cast its entry to
+`ModConfigVarInt32`, got null, and stayed empty.
+
+- Decision: `Uint32` maps to `ModConfigVarInt32`. `RuntimeVariableRange<uint32_t>` has `<int32_t>`'s layout, so the
+  slider row and class work unchanged; its default, values, min, max and step are kept at or under INT32_MAX
+  (`RuntimeVariableRange::KeepInInt32`), so none reads back negative. A separate `ModConfigVarUint32` with its own
+  row was dropped: three times the code for values over 2 billion, which nobody puts on a slider.
+- `CName` maps to `ModConfigVarName`, which matches its `RuntimeVariableName`. No row shows a `CName` yet.
+- Only enums reach the fallback now: a type with no runtime variable is dropped before it gets a config var.
+- Checked in game (`smoke.py`, 19 steps): `testCount: Uint32` (max "4000000000") is a `ModConfigVarInt32` with max
+  2147483647, a set value reaches a listener and user.ini, and its row is the slider row showing it.
+
 ## 2026-11-29 Text settings (String), issue #28
 
 Decision: a `String` property is a setting the player types into, from script and from C++ (`AddVariable` type
@@ -38,7 +54,7 @@ new member is 8 bytes, as its `CName` was, so its size and the struct's layout d
   and leaves the page open, a click away keeps it, and the page's Back saves it escaped. Not covered: a real mouse
   click and real typing (the bridge's keys are game input, not characters, and `sendkey.ps1`'s cursor moves do not
   reach the menu's cursor), the IME dialog, and a controller.
-- Found on the way, not changed: `ToConfigVar` (`Variable.cpp`) maps a C++ `"Uint32"` variable to `ModConfigVarEnum`.
+- Found on the way: `ToConfigVar` (`Variable.cpp`) mapped `Uint32` to `ModConfigVarEnum` (fixed in its own entry).
 
 ## 2026-11-27 Menu and listener costs with many settings
 
