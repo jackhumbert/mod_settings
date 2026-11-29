@@ -4,6 +4,42 @@ Decisions and findings, newest first. One entry per finding: what was decided, w
 that showed it, what was tried and dropped, and the commits. Code comments point here instead of
 carrying dates and measurements.
 
+## 2026-11-29 Text settings (String), issue #28
+
+Decision: a `String` property is a setting the player types into, from script and from C++ (`AddVariable` type
+`"String"`, `ApiVersion()` 2). `ModSettings.maxLength` (C++: `maxValue.u32`) caps it in characters, 256 when unset,
+at most 1000. Scripts get `ModConfigVarString` (`GetValue`, `SetValue`, which cuts to the cap, `GetDefaultValue`,
+`GetMaxLength`); a C++ callback gets `value.str`, a pointer into Mod Settings' copy for the call's length (the union's
+new member is 8 bytes, as its `CName` was, so its size and the struct's layout did not change).
+
+- The row: `settingsSelectorString` in `mod_settings_main.inkwidget`, a copy of the key binding row with the search
+  bar's `search_input` in its value box as `text_input` (and `search_placeholder` as `placeholder`, hidden by script).
+  Its controller is the game's base `inkSettingsSelectorController` (label, hover, modified flag, description). The
+  typing is `ModStngsTextRowController`, attached at spawn with `AttachController(.., true)`: WolvenKit cannot write
+  a script class into the widget. Made on WolvenKit 10 JSON as the search bar was (2026-11-25): both trees, the file
+  renumbered (3372 handles to 3444; the new item is last, so the other 18 kept theirs and are byte-identical), and the
+  untouched file round-trips byte-identical.
+- A String shares the game's `ConfigVarType.Name` with key bindings (the game has no string type), so the page tells
+  them apart by class before its switch on the type.
+- Typing follows CDPR's mod.io search and report form: each change is the requested value (the row shows `*` and is
+  applied and saved with the page), a click elsewhere keeps it, Back while typing puts back the text from before
+  (and does not close the page), and on Windows in Japanese, Korean or Chinese `Modio.OpenIMEDialog` takes the text,
+  as the report form opens it. While typing, the page's shortcuts are off and its hints are Close and Select only.
+- user.ini: the reader trims a value's edge spaces, starts a comment at a ` ;` even inside quotes, and reads an
+  indented next line as a continuation. A text is written quoted with `\\ \" \n \r \t \;` escaped (`StringText.hpp`,
+  unit tests in `tests/string_text_tests.cpp`); an unquoted value written by hand reads as it is. 1000 characters
+  escaped stay under the reader's 4096-byte line.
+- The page's "changes pending" flag only ever turns on (`changesRequested |=` in `SetRequestedValue`), so Back while
+  typing leaves it set, as a slider moved and back does; saving with nothing changed notifies nobody. Clearing it
+  would mean scanning every variable under the mods' locks on each change: left as it is.
+- Checked in game (`cp2077_tools/mods/mod_settings/smoke.py`, 18 steps): default and cap, a text with ` ;`, quotes,
+  a backslash and edge spaces reaching a `RegisterListenerToClass` listener and user.ini escaped, a 50-character
+  text cut to 40; in the pause menu the row shows the text, typing marks it modified, Back while typing puts it back
+  and leaves the page open, a click away keeps it, and the page's Back saves it escaped. Not covered: a real mouse
+  click and real typing (the bridge's keys are game input, not characters, and `sendkey.ps1`'s cursor moves do not
+  reach the menu's cursor), the IME dialog, and a controller.
+- Found on the way, not changed: `ToConfigVar` (`Variable.cpp`) maps a C++ `"Uint32"` variable to `ModConfigVarEnum`.
+
 ## 2026-11-27 Menu and listener costs with many settings
 
 - Profiled with 2,400 settings over 30 classes (`../cp2077_tools/mods/mod_settings/stress_gen.py`, `perf.py`; the

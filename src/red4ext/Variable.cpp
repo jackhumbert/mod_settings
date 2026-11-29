@@ -20,11 +20,36 @@ const CName ToConfigVar(CName typeName) noexcept {
       return "ModConfigVarFloat";
     case CName("EInputKey"):
       return "ModConfigVarKeyBinding";
+    case CName("String"):
+      return "ModConfigVarString";
     // case CName("CName"):
     //   return "ModConfigVarName";
     default: 
       return "ModConfigVarEnum";
   }
+}
+
+// a String variable's type (RuntimeVariableString)
+static bool IsString(const CBaseRTTIType *type) { return type && type->GetName() == CName("String"); }
+
+// a variable's accepted value as its user.ini text: a String's quoted and escaped (StringText.hpp), anything else
+// through its type
+static std::string TextToWrite(const CBaseRTTIType *type, IRuntimeVariable *runtimeVar) {
+  if (IsString(type))
+    return EscapeIniString(reinterpret_cast<CString *>(runtimeVar->GetAcceptedValue())->c_str());
+  auto str = RED4ext::CString(new RED4ext::Memory::DefaultAllocator());
+  type->ToString(runtimeVar->GetAcceptedValue(), str);
+  return str.c_str();
+}
+
+// a variable's accepted value as the C++ API's callbacks get it: a String's as a pointer to its text
+ModVariableType CallbackValue(const CBaseRTTIType *type, IRuntimeVariable *runtimeVar) {
+  if (IsString(type)) {
+    ModVariableType value{};
+    value.str = reinterpret_cast<CString *>(runtimeVar->GetAcceptedValue())->c_str();
+    return value;
+  }
+  return *(ModVariableType *)runtimeVar->GetAcceptedValue();
 }
 
 // Variable
@@ -83,10 +108,7 @@ void ModVariable::Write(std::ofstream& stream) const {
   if (this->runtimeVar->WasModifiedSinceLastSave()) {
     this->runtimeVar->MarkAsSaved();
   }
-  auto str = RED4ext::CString(new RED4ext::Memory::DefaultAllocator());
-  this->type->ToString(this->runtimeVar->GetAcceptedValue(), str);
-
-  stream << this->runtimeVar->name.ToString() << " = " << str.c_str() << "\n";
+  stream << this->runtimeVar->name.ToString() << " = " << TextToWrite(this->type, this->runtimeVar) << "\n";
 }
 
 bool ModVariable::SetRuntimeVariable(CScriptedDataProperty * prop) {
@@ -99,6 +121,9 @@ bool ModVariable::SetRuntimeVariable(CScriptedDataProperty * prop) {
       return true;
     case CName("EInputKey"):
       this->runtimeVar = new RuntimeVariableKeyBinding(prop);
+      return true;
+    case CName("String"):
+      this->runtimeVar = new RuntimeVariableString(prop);
       return true;
     // not supported in the UI yet
     case CName("CName"):
@@ -135,6 +160,9 @@ bool ModVariable::CreateRuntimeVariable(const Variable &var) {
     case CName("EInputKey"):
       // keyCls->ToString((ScriptInstance)var.defaultValue.u32, keyString);
       this->runtimeVar = new RuntimeVariableKeyBinding(var.modName, var.className, var.propertyName, CNamePool::Add(var.displayName), CNamePool::Add(var.description), var.order, (EInputKey)var.defaultValue.u32); //CNamePool::Add(keyString));
+      return true;
+    case CName("String"):
+      this->runtimeVar = new RuntimeVariableString(var.modName, var.className, var.propertyName, CNamePool::Add(var.displayName), CNamePool::Add(var.description), var.order, var.defaultValue.str, var.maxValue.u32);
       return true;
     // not supported in the UI yet
     case CName("CName"):
@@ -269,7 +297,7 @@ void ModClass::NotifyListeners() const {
       std::shared_lock _(*this->callbacks_lock);
       for (auto &callback : this->callbacks) {
         if (callback) {
-          (*callback)(categoryName, variableName, *(ModVariableType*)valuePtr);
+          (*callback)(categoryName, variableName, CallbackValue(variable->type, variable->runtimeVar));
         }
       }
     }
@@ -427,10 +455,7 @@ void ModSettingsVariable::Write(std::ofstream& stream) {
     this->SetRequestedValues();
     this->runtimeVar->MarkAsSaved();
   }
-  auto str = RED4ext::CString(new RED4ext::Memory::DefaultAllocator());
-  this->type->ToString(this->runtimeVar->GetAcceptedValue(), str);
-
-  stream << this->runtimeVar->name.ToString() << " = " << str.c_str() << "\n";
+  stream << this->runtimeVar->name.ToString() << " = " << TextToWrite(this->type, this->runtimeVar) << "\n";
 }
 
 bool ModSettingsVariable::RestoreDefault() {

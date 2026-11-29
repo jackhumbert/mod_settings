@@ -6,6 +6,7 @@
 #include <RED4ext/RED4ext.hpp>
 #include <RED4ext/Scripting/Natives/userRuntimeSettingsVar.hpp>
 #include "EnumText.hpp"
+#include "StringText.hpp"
 #include <string>
 #include <vector>
 
@@ -214,6 +215,48 @@ struct RuntimeVariableName : RuntimeVariable<CName> {
   }
 };
 
+// A String property: free text the player types into the page's text row. Its user.ini value is quoted and escaped
+// (StringText.hpp), so the base constructors' plain read is replaced by ReadSaved. maxLength (characters) is
+// ModSettings.maxLength, or maxValue.u32 from the C++ API, kMaxLength when unset and at most kMaxLengthCap: the
+// longest text, escaped, still fits one line of the INI reader (INI_MAX_LINE, 4096 bytes).
+struct RuntimeVariableString : RuntimeVariable<CString> {
+  static constexpr uint32_t kMaxLength = 256;
+  static constexpr uint32_t kMaxLengthCap = 1000;
+
+  inline RuntimeVariableString(CScriptedDataProperty *prop) : RuntimeVariable<CString>(prop) {
+    this->type = RED4ext::user::EConfigVarType::Name;
+    uint32_t length = 0;
+    prop->ReadProperty("ModSettings.maxLength", &length);
+    SetMaxLength(length);
+    defaultValue = CString(TruncateUtf8(defaultValue.c_str(), maxLength).c_str());
+    ReadSaved();
+  }
+  inline RuntimeVariableString(CName modName, CName className, CName propertyName, CName displayName, CName description,
+                               uint32_t order, const char *defaultText, uint32_t length)
+      : RuntimeVariable<CString>(modName, className, propertyName, displayName, description, order, CString()) {
+    this->type = RED4ext::user::EConfigVarType::Name;
+    SetMaxLength(length);
+    defaultValue = CString(TruncateUtf8(defaultText ? defaultText : "", maxLength).c_str());
+    LoadValue(&defaultValue);
+    ReadSaved();
+  }
+
+  // the saved text, unescaped and cut to maxLength, when user.ini has one
+  void ReadSaved() {
+    CString saved;
+    if (ModSettings::GetSettingString(this->className, this->name, &saved)) {
+      CString text(TruncateUtf8(UnescapeIniString(saved.c_str()), maxLength).c_str());
+      LoadValue(&text);
+    }
+  }
+
+  void SetMaxLength(uint32_t length) {
+    maxLength = length == 0 ? kMaxLength : (length > kMaxLengthCap ? kMaxLengthCap : length);
+  }
+
+  uint32_t maxLength = kMaxLength;
+};
+
 // i don't think these will matter here
 // RED4EXT_ASSERT_SIZE(RuntimeVariableBool, 0x4E);
 // RED4EXT_ASSERT_OFFSET(RuntimeVariable<bool>, acceptedValue, 0x48);
@@ -252,6 +295,12 @@ template <> inline void __fastcall RuntimeVariable<uint32_t>::GetValueToWrite(ch
 
 template <> inline void __fastcall RuntimeVariable<float>::GetValueToWrite(char *value) {
   sprintf(value, "%f", acceptedValue);
+}
+
+// unused (user.ini is written by ModVariable's operator<<, which escapes text); a text can be longer than any
+// fixed buffer a caller would pass, so it writes nothing
+template <> inline void __fastcall RuntimeVariable<CString>::GetValueToWrite(char *value) {
+  value[0] = '\0';
 }
 
 template <> inline void __fastcall RuntimeVariable<EInputKey>::GetValueToWrite(char *value) {

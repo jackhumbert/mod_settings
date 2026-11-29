@@ -55,6 +55,11 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
   private let m_searchFocused: Bool;
   // the click that focused the bar also reaches OnButtonRelease, which would unfocus it again
   private let m_ignoreNextUnfocus: Bool;
+  // the String setting's row being typed into (ModStngsTextRowController), if any: like the search bar, its keys are
+  // not the page's shortcuts, Back ends it before closing the page, and a click elsewhere ends it
+  private let m_textRow: wref<ModStngsTextRowController>;
+  // the click that began typing also reaches OnButtonRelease
+  private let m_ignoreNextTextUnfocus: Bool;
   // the lowercased words of the search, all of which a setting must match; empty when not searching
   private let m_searchTerms: array<String>;
   // whether each setting in m_data, in order, matches the search text (group path and name alongside): reading the
@@ -455,6 +460,11 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
   }
 
   protected cb func OnBack(userData: ref<IScriptable>) -> Bool {
+    // Back first ends typing into a text row, putting its text back
+    if this.IsTypingInRow() {
+      this.m_textRow.EndEdit(true);
+      return true;
+    }
     // Back first leaves the search bar, as in the mod.io browser; the next one closes the page
     if this.m_searchFocused {
       this.LoseSearchFocus();
@@ -605,6 +615,9 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
     this.m_buttonHintsController.ClearButtonHints();
     this.m_buttonHintsController.AddButtonHint(n"select", "UI-UserActions-Select");
     this.m_buttonHintsController.AddButtonHint(n"back", "Common-Access-Close");
+    if this.IsTypingInRow() {
+      return;
+    };
     if !this.m_searchFocused {
       this.m_buttonHintsController.AddButtonHint(n"controller_settings", "UI-Modio-FiltersSorting-Search");
     };
@@ -648,6 +661,17 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
   protected cb func OnButtonRelease(evt: ref<inkPointerEvent>) -> Bool {
     let currentToggledIndex: Int32;
     let listSize: Int32 = this.m_selectorCtrl.Size();
+    if this.IsTypingInRow() {
+      // keys typed into the row are not the page's shortcuts; a click elsewhere ends typing and keeps the text
+      if (evt.IsAction(n"click") || evt.IsAction(n"tap")) && evt.GetCurrentTarget() != this.m_textRow.GetInput() {
+        if this.m_ignoreNextTextUnfocus {
+          this.m_ignoreNextTextUnfocus = false;
+        } else {
+          this.m_textRow.EndEdit(false);
+        };
+      };
+      return false;
+    };
     if this.m_searchFocused {
       // keys typed into the bar are not the page's shortcuts; a click elsewhere leaves the bar
       if (evt.IsAction(n"click") || evt.IsAction(n"tap")) && evt.GetCurrentTarget() != this.m_searchInput {
@@ -767,6 +791,22 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
   private final func SpawnOption(currentSettingsItem: ref<ConfigVar>) -> Void {
     let currentItem: wref<SettingsSelectorController>;
     let list = inkWidgetRef.Get(this.m_settingsOptionsList);
+    // a String setting shares the game's Name type with key bindings: its own row, told apart by its class
+    let text = currentSettingsItem as ModConfigVarString;
+    if IsDefined(text) {
+      let row = this.SpawnFromLocal(list, n"settingsSelectorString");
+      currentItem = row.GetController() as SettingsSelectorController;
+      if IsDefined(currentItem) {
+        currentItem.Setup(currentSettingsItem, this.m_isPreGame);
+        let typing = new ModStngsTextRowController();
+        row.AttachController(typing, true);
+        typing.Setup(row, text, this);
+        currentItem.RegisterToCallback(n"OnHoverOver", this, n"OnSettingHoverOver");
+        currentItem.RegisterToCallback(n"OnHoverOut", this, n"OnSettingHoverOut");
+        ArrayPush(this.m_settingsElements, currentItem);
+      };
+      return;
+    };
     switch currentSettingsItem.GetType() {
       case ConfigVarType.Bool:
         currentItem = this.SpawnFromLocal(list, n"settingsSelectorBool").GetController() as SettingsSelectorController;
@@ -863,6 +903,10 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
   private final func PopulateCategorySettingsOptions(idx: Int32) -> Void {
     let i: Int32;
     let settingsCategory: SettingsCategory;
+    // the rows go: a row being typed into keeps its text
+    if this.IsTypingInRow() {
+      this.m_textRow.EndEdit(false);
+    };
     ArrayClear(this.m_settingsElements);
     ArrayClear(this.m_pendingHeaders);
     ArrayClear(this.m_pendingOptions);
@@ -901,6 +945,29 @@ public class ModStngsMainGameController extends gameuiSettingsMenuGameController
   public final func IsSearching() -> Bool = ArraySize(this.m_searchTerms) > 0;
 
   public final func IsSearchFocused() -> Bool = this.m_searchFocused;
+
+  public final func GetUserSettings() -> ref<UserSettings> = this.m_settings;
+
+  public final func IsTypingInRow() -> Bool = IsDefined(this.m_textRow) && this.m_textRow.IsEditing();
+
+  // a text row began typing (ModStngsTextRowController.BeginEdit): one row at a time, and not with the search bar
+  public final func OnTextRowEditBegin(row: ref<ModStngsTextRowController>) -> Void {
+    if IsDefined(this.m_textRow) && this.m_textRow != row {
+      this.m_textRow.EndEdit(false);
+    };
+    this.LoseSearchFocus();
+    this.m_textRow = row;
+    this.m_ignoreNextTextUnfocus = true;
+    this.PopulateHints();
+  }
+
+  public final func OnTextRowEditEnd(row: ref<ModStngsTextRowController>) -> Void {
+    if this.m_textRow == row {
+      this.m_textRow = null;
+      this.m_ignoreNextTextUnfocus = false;
+    };
+    this.PopulateHints();
+  }
 
   private final func FindSearchWidgets() -> Void {
     let root = this.GetRootCompoundWidget();

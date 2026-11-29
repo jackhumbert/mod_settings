@@ -163,3 +163,32 @@ RTTI_DEFINE_CLASS(ModConfigVarEnum, {
   RTTI_METHOD(GetIndex);
   RTTI_METHOD(GetDisplayValue);
 });
+
+// A String variable (RuntimeVariableString): the text row's value. SetValue cuts a text longer than GetMaxLength, so
+// a script cannot request what the row could not show or user.ini could not hold.
+struct ModConfigVarString : IModConfigVar {
+  RED4ext::CString GetValue() { return this->runtimeVar->requestedValue; }
+  void SetValue(RED4ext::CString value) {
+    RED4ext::CString text(ModSettings::TruncateUtf8(value.c_str(), this->runtimeVar->maxLength).c_str());
+    this->runtimeVar->SetRequestedValue(&text);
+  }
+  RED4ext::CString GetDefaultValue() { return this->runtimeVar->defaultValue; }
+  uint32_t GetMaxLength() { return this->runtimeVar->maxLength; }
+
+  inline virtual void SetRuntime(ModSettings::IRuntimeVariable *runtime) override {
+    runtimeVar = reinterpret_cast<ModSettings::RuntimeVariableString *>(runtime);
+  }
+
+  ModSettings::RuntimeVariableString *runtimeVar; // 40
+
+  RTTI_IMPL_TYPEINFO(ModConfigVarString);
+  RTTI_IMPL_ALLOCATOR();
+};
+
+RTTI_DEFINE_CLASS(ModConfigVarString, {
+  RTTI_PARENT(RED4ext::user::SettingsVar);
+  RTTI_METHOD(GetValue);
+  RTTI_METHOD(SetValue);
+  RTTI_METHOD(GetDefaultValue);
+  RTTI_METHOD(GetMaxLength);
+});

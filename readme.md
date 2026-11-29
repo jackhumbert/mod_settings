@@ -108,6 +108,26 @@ This example will produce the following results for enum values:
 | `OptionB` | Fixed text `"Fixed Option B"`  |
 | `OptionC` | Value name `"OptionC"`  |
 
+## Text Settings
+
+A `String` setting is free text the player types into its row, such as a host name or a URL:
+
+```swift
+class MyModSettings {
+  @runtimeProperty("ModSettings.mod", "My Mod")
+  @runtimeProperty("ModSettings.displayName", "UI-MyMod-Host")
+  @runtimeProperty("ModSettings.description", "UI-MyMod-Host-Description")
+  @runtimeProperty("ModSettings.maxLength", "64")
+  public let host: String = "http://192.168.0.91:11434";
+}
+```
+
+- Clicking the row (or select on a controller) types into it. Each change marks the row modified, and it is applied and saved with the rest of the page. Back while typing puts the text from before back; clicking elsewhere keeps it. On Windows in Japanese, Korean or Chinese, the game's IME dialog takes the text.
+- `ModSettings.maxLength` is the most characters it takes: 256 when it is left out, at most 1000. A longer default or saved text is cut to it.
+- In `user.ini` the text is written quoted, with `\\`, `\"`, `\n`, `\r`, `\t` and `\;` escaped. A value written by hand without quotes is read as it is.
+- From script, `ModConfigVarString` has `GetValue`, `SetValue`, `GetDefaultValue` and `GetMaxLength`.
+- From C++ (`AddVariable`, `ApiVersion()` 2 or later), the type is `"String"`, `defaultValue.str` the default text and `maxValue.u32` the length limit. A callback gets the text as `value.str`, valid only during the call.
+
 
 ## Requirements
 

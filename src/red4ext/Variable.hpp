@@ -24,6 +24,9 @@ struct ModVariable;
 
 const CName ToConfigVar(CName typeName) noexcept;
 
+// a variable's accepted value as the C++ API's callbacks get it (a String's as ModVariableType::str)
+ModVariableType CallbackValue(const CBaseRTTIType *type, IRuntimeVariable *runtimeVar);
+
 struct ModVariable {
   uint32_t GetOrder() const {
     return runtimeVar->order != (uint32_t)-1 ? runtimeVar->order : implicitOrder;

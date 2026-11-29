@@ -58,7 +58,7 @@ void AddVariable(Variable* variable) {
   queuedVariables.emplace_back(variable);
 }
 
-uint32_t ApiVersion() { return 1; }
+uint32_t ApiVersion() { return 2; }
 
 void __fastcall ModSettings::ProcessScriptData(const CScriptedDataEnvironment *scriptData) {
   auto self = ModSettings::GetInstance();
@@ -185,7 +185,7 @@ void __fastcall ModSettings::ProcessScriptData(const CScriptedDataEnvironment *s
       if (variable->CreateRuntimeVariable(*var)) {
         category->variables[variableName] = variable;
         modClass->RegisterCallback(var->callback);
-        (*var->callback)(var->categoryName, var->propertyName, *(ModVariableType*)variable->runtimeVar->GetAcceptedValue());
+        (*var->callback)(var->categoryName, var->propertyName, CallbackValue(variable->type, variable->runtimeVar));
         sdk->logger->InfoF(pluginHandle, "Loaded '%s'.%s", var->modName, var->propertyName);
       } else {
         sdk->logger->ErrorF(pluginHandle, "Could not create runtime variable for %s (a type this Mod Settings does not know)", var->propertyName);

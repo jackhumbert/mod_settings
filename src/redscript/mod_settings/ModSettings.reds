@@ -38,6 +38,15 @@ public native class ModConfigVarName extends ConfigVar {
   public native func GetDefaultValue() -> CName;
 }
 
+// A String setting: free text, at most GetMaxLength characters (ModSettings.maxLength, 256 when unset, at most 1000;
+// SetValue cuts a longer text). Its row is ModStngsTextRowController's.
+public native class ModConfigVarString extends ConfigVar {
+  public native func SetValue(value: String) -> Void;
+  public native func GetValue() -> String;
+  public native func GetDefaultValue() -> String;
+  public native func GetMaxLength() -> Uint32;
+}
+
 public native class ModConfigVarKeyBinding extends ConfigVar {
   public native func SetValue(value: EInputKey) -> Void;
   public native func GetValue() -> EInputKey;
