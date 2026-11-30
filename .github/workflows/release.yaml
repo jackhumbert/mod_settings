@@ -100,7 +100,9 @@ jobs:
           file_id: 2608471
           filename: ${{ env.MOD_SLUG }}_${{ github.ref_name }}.zip
           version: ${{ steps.nexus_changelog.outputs.version }}
-          display_name: Mod Settings ${{ github.ref_name }}${{ env.CYBERPUNK_2077_GAME_VERSION_STR }}
+          # The same for every version: Vortex matches an update to the installed file by this name when its last
+          # update check did not list the new file.
+          display_name: Mod Settings
           category: main
           changelog: ${{ steps.nexus_changelog.outputs.changelog }}
           description: ${{ steps.nexus_changelog.outputs.description }}
