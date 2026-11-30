@@ -125,6 +125,7 @@ class MyModSettings {
 - Clicking the row (or select on a controller) types into it. Each change marks the row modified, and it is applied and saved with the rest of the page. Back while typing puts the text from before back; clicking elsewhere keeps it. On Windows in Japanese, Korean or Chinese, the game's IME dialog takes the text.
 - `ModSettings.maxLength` is the most characters it takes: 256 when it is left out, at most 1000. A longer default or saved text is cut to it.
 - In `user.ini` the text is written quoted, with `\\`, `\"`, `\n`, `\r`, `\t` and `\;` escaped. A value written by hand without quotes is read as it is.
+- A text that is still the default is not saved, so editing the default in the script keeps working until the player sets another text. Anything else the player types is saved as plain text in `user.ini` and `user.ini.bak`, which players share when asking for help: do not use a text setting for a password or an API key.
 - From script, `ModConfigVarString` has `GetValue`, `SetValue`, `GetDefaultValue` and `GetMaxLength`.
 - From C++ (`AddVariable`, `ApiVersion()` 2 or later), the type is `"String"`, `defaultValue.str` the default text and `maxValue.u32` the length limit. A callback gets the text as `value.str`, valid only during the call.
 

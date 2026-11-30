@@ -4,6 +4,25 @@ Decisions and findings, newest first. One entry per finding: what was decided, w
 that showed it, what was tried and dropped, and the commits. Code comments point here instead of
 carrying dates and measurements.
 
+## 2026-11-30 A text setting at its default is not saved
+
+0.2.38 made annotated `String` fields settings; before it they were logged as unsupported and left alone. Saving
+writes every registered setting, so the first save of any mod's setting put an untouched text into user.ini, and
+from the next launch it overrode a default edited in the mod's script.
+
+- Checked: the scripts in the current Nexus files of 570 of the 715 mods that list Mod Settings as a requirement
+  (files over 20 MB mostly left out), 15,018 annotated fields. 40 are `String`, none `Uint32` or `CName`. One is
+  AI Texting's (28275) `openRouterModel`, a placeholder marked to be edited in the script. The other 39 are the
+  bindings of Logitech G-series Wheel Support (29172), which ships its own patched Mod Settings (dll, scripts and
+  archive) and uses classes ours does not have.
+- Decision: `ModVariable::Write` leaves out a `String` whose accepted value is its default. `WriteToFile` still
+  counts its key as written, so a line saved earlier goes instead of being carried over as an unregistered key.
+  Other types are saved as before.
+- Not covered: a default 0.2.38 already saved, if the script's default is edited before the next save. It then
+  differs from the new default, which looks the same as a text the player typed. Restore Defaults clears it.
+- Dropped: a longer limit for a long default with no `ModSettings.maxLength`. No field found needs it, and a text
+  over 1000 characters may not fit the INI reader's line.
+
 ## 2026-11-29 The "changes pending" flag follows the values both ways
 
 `changesRequested` (which turns the page's Apply and Reset on) only ever turned on: `SetRequestedValue` did

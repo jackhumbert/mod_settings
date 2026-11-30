@@ -114,6 +114,10 @@ void ModVariable::Write(std::ofstream& stream) const {
   if (this->runtimeVar->WasModifiedSinceLastSave()) {
     this->runtimeVar->MarkAsSaved();
   }
+  // a String at its default is left out, so a default edited in the mod's script still takes effect
+  // (docs/history.md); WriteToFile still counts it as written, which drops a line saved earlier
+  if (IsString(this->type) && this->runtimeVar->IsDefault())
+    return;
   stream << this->runtimeVar->name.ToString() << " = " << TextToWrite(this->type, this->runtimeVar) << "\n";
 }
 
