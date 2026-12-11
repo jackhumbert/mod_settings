@@ -73,10 +73,7 @@ void Manager_ApplyOverrides(Manager * manager) {
 //   return ContextManager_Override_Original(cm, name, ui, key);
 // }
 
-// bool ink::SkipKey(EInputKey)
-REGISTER_HOOK_HASH(bool, 3298233196, SkipKey, uint32_t key) {
-  return SkipKey_Original(key) && !((key - (uint32_t)EInputKey::IK_Pad_First) <= 0x13);
-}
+// bool ink::SkipKey(EInputKey): inlined in 2.51, see SettingsSelectorControllerKeyBinding_ListenForInputCallback.cpp
 
 // #include <RED4ext/Scripting/Natives/Generated/ink/SettingsSelectorControllerKeyBinding.hpp>
 
