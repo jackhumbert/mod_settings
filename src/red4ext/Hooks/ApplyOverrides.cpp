@@ -10,9 +10,13 @@ UserMapping::RawMappingCollection * UserMapping::GetMappingCollection(CName mapN
 }
 
 // void game::input::UserMapping::ClearRuntimeDataOnRawMappings_Expensive() const
+// 2.51 inlined it and dropped its hash (4196866905), and RED4ext ends the game on a hash it cannot resolve, so it
+// is done here as 2.5 did it: clear every raw mapping collection's needs_update byte. 2.5 sorted the map first only
+// to walk it in order; clearing every entry needs no order.
 void UserMapping::ClearRuntimeDataOnRawMappings_Expensive() {
-  static UniRelocFunc<decltype(&UserMapping::ClearRuntimeDataOnRawMappings_Expensive)> call(4196866905);
-  return call(this);
+  for (auto &collection : this->rawMappings.values) {
+    collection.needs_update = 0;
+  }
 }
 
 // bool game::input::Manager::CheckOverrideConflicts(CName, unsigned short, DynArray<game::input::OverridableMapping> &) const

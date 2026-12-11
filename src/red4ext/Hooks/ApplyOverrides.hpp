@@ -92,6 +92,8 @@ struct UserMapping {
     DynArray<Mapping> mappings;
     uint8_t needs_update;
   };
+  RED4EXT_ASSERT_SIZE(RawMappingCollection, 0x18);
+  RED4EXT_ASSERT_OFFSET(RawMappingCollection, needs_update, 0x10);
 
   struct MappingPreset {
     CName name;
@@ -112,8 +114,9 @@ struct UserMapping {
   void * buttonGroups; // 58
   UserMappingAxis * axes; // 60
   void * relativeAxes; // 68
-  Map<uint16_t, MappingCollection> keyMap; // 70
-  Map<CName, RawMappingCollection> rawMappings; // 98
+  void * patterns; // 70 (UserMappingPattern, cleared by UserMapping::ApplyOverrides)
+  Map<uint16_t, MappingCollection> keyMap; // 78
+  Map<CName, RawMappingCollection> rawMappings; // A0
   HashMap<CString, EInputKey> stringToKey; // C0
   HashMap<CString, EInputKey> inputKeyMap_F0; // F0
   HashMap<EInputKey, CString> unk120; // 120
@@ -125,6 +128,9 @@ struct UserMapping {
   uint64_t listener_id;
 
 };
+// 2.5 and 2.51 read rawMappings at 0xA0 (UserMapping::GetMappingCollection)
+RED4EXT_ASSERT_OFFSET(UserMapping, keyMap, 0x78);
+RED4EXT_ASSERT_OFFSET(UserMapping, rawMappings, 0xA0);
 
 struct ContextManager {
 
