@@ -4,6 +4,13 @@ Decisions and findings, newest first. One entry per finding: what was decided, w
 that showed it, what was tried and dropped, and the commits. Code comments point here instead of
 carrying dates and measurements.
 
+## 2026-12-14 Game 2.51 on every dependency's final release
+
+The in-game smoke test passed 20/20 on game 2.51 with RED4ext v1.32.0, ArchiveXL v1.29.0, TweakXL v1.13.0 and
+Codeware v1.22.0: hooks and settings loading, the API, listeners, dependencies, Defaults and Reset, saving, text and
+Uint32 settings, and the pause and main menu pages (search, dependent rows, text rows, Back saving once). The 2.51
+fixes it covers are the key binding ones (154606a, 338315a).
+
 ## 2026-11-30 A text setting at its default is not saved
 
 0.2.38 made annotated `String` fields settings; before it they were logged as unsupported and left alone. Saving
